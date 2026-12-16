@@ -16,7 +16,7 @@ dialog{max-width:min(92%,525px);padding:32px;color:inherit}dialog::backdrop{back
 #studio:not([hidden]){display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#0b304b,#135267);border-radius:18px;padding:20px;gap:22px;margin:15px 0;color:white}#studio small{color:#92eada}.mock{background:#ffefd6;color:#153956;border-radius:14px;display:flex;gap:18px;padding:16px;align-items:center;flex:1}.mock small{color:#92572c!important}.pack{font-weight:900;text-align:center;padding:18px 4px;min-width:76px;background:#b5323d;color:#fff4bb;border-top:7px solid #ffc561;border-bottom:7px solid #ffc561;box-shadow:4px 6px #0002;transform:rotate(-6deg);font-size:14px}.mock h3{margin:8px 0}.stats{flex:1}.flow{display:flex;align-items:center;gap:8px;margin-top:12px}.flow b,.bubble{border-radius:12px;background:#fff2d6;color:#16324c;padding:12px;font-size:14px;flex:1;text-align:center}.bubble{margin:10px 0;text-align:left;width:fit-content}
 @media(max-width:800px){#studio:not([hidden]),.flow{flex-direction:column;align-items:stretch}.flow span{transform:rotate(90deg);text-align:center;align-self:center}.mock{gap:12px}.mock h3{font-size:17px}}
 @media(min-width:801px) and (max-width:1100px){.intro p{max-width:40vw}h1{font-size:6.7vw}}
-</style>
+.sync{margin:0 0 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:11px 14px;gap:8px;font-size:14px;color:#0c635f;border-radius:12px;background:#e4f6f1;text-align:left}.sync.problem{background:#ffeddb;color:#993610}.sync button{text-decoration:underline;text-underline-offset:3px;padding:4px 5px}#modal small{display:block;line-height:1.45}#modal{max-height:92dvh;overflow:auto}#modal label{font-size:15px}</style>
 <body><main id="app"></main><dialog id="modal"></dialog>
 <template id="scene"><svg id="art" viewBox="0 0 1440 680" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
@@ -234,17 +234,71 @@ function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{storage=fa
 function tone(win=true){if(!sound)return;try{audioCtx??=new AudioContext();(win?[523,659,784,1047]:[494,392]).forEach((f,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+i*.12;o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+.61)})}catch{}}
 function header(){return `<header><button class="logo" onclick="home()">${icon(0)}Полярная почта</button><nav><button class="glass" aria-label="Звук" aria-pressed="${sound}" onclick="sound=!sound;this.innerHTML=icon(sound?11:10);this.setAttribute('aria-pressed',sound);tone()">${icon(sound?11:10)}</button><button class="glass" onclick="rules()">Как играть</button></nav></header>`}
 function popup(title,body){modal.innerHTML=`<div class="row"><span class="tag">Полярная почта</span><button aria-label="Закрыть" onclick="modal.close()" style="font-size:25px">×</button></div><h2>${title}</h2>${body}`;modal.showModal()}
-function rules(){popup('Как играть',`<p>Вы руководите запуском какао «Искра» в двух вымышленных портах. Проходите 7 этапов по порядку. Все цифры и местные правила даны для игры.</p><p>В каждом раунде примите 4 решения и нажмите «Проверить». За каждое верное решение получите 1 балл. Исправить его после проверки нельзя.</p><p>Раунд длится минимум 2 минуты. Если закончите раньше, обсудите вопрос с соседом или сыграйте на ярмарке. Бонусные монеты на оценку не влияют. Верхнего ограничения времени нет.</p><p>За 16 из 16 на этапе вас поздравит Санта. В конце можно скачать PDF с результатом. Имя и прогресс хранятся только в этом браузере, если доступно локальное хранилище.</p><button class="primary" onclick="modal.close()">Понятно</button>`)}
+function rules(){popup('Как играть',`<p>Вы руководите запуском какао «Искра» в двух вымышленных портах. Проходите 7 этапов по порядку. Все цифры и местные правила даны для игры.</p><p>В каждом раунде примите 4 решения и нажмите «Проверить». За каждое верное решение получите 1 балл. Исправить его после проверки нельзя.</p><p>Раунд длится минимум 2 минуты. Если закончите раньше, обсудите вопрос с соседом или сыграйте на ярмарке. Бонусные монеты на оценку не влияют. Верхнего ограничения времени нет.</p><p>За 16 из 16 на этапе вас поздравит Санта. В конце можно скачать PDF с результатом. Игра сохраняет прогресс в браузере. Если вы указали код группы, имя и проверенные ответы также поступают в закрытую ведомость преподавателя. Для участия аккаунт не нужен.</p><button class="primary" onclick="modal.close()">Понятно</button>`)}
 const colors=['#ddf5f0 #087971','#ffecdf #c75125','#deeaff #3167bc','#fff2c7 #ae6a00']
 function home(){app.innerHTML=`<section id="hero">${$('scene').innerHTML}<div class="snow">${Array.from({length:58},()=>`<i style="left:${Math.random()*100}%;width:${2+Math.random()*3}px;aspect-ratio:1;opacity:${Math.random()*.7+.25};animation-duration:${9+Math.random()*15}s;animation-delay:-${Math.random()*20}s"></i>`).join('')}</div>${header()}<div class="wrap intro"><div class="tag">Международный маркетинг</div><h1>Полярный<br><span>рейс</span></h1><p>На борту «Авроры» 12 000 подарков. Выведите бренд какао на два новых рынка и успейте доставить заказы к Новому году.</p><div class="meta"><span>${icon(8)}≈ 60 мин</span><span>${icon(12)}7 этапов</span><span>${icon(7)}Сертификат</span></div><button class="primary" onclick="s?render():start()">${s?(s.n==28?'Мой результат':'Продолжить рейс'):'Начать рейс'} ${icon(9)}</button></div></section><section id="route" class="wrap"><div class="row"><h2>Маршрут рейса</h2><small>14 тем · 28 раундов · 112 баллов</small></div><div class="cards">${stages.map((name,i)=>{let [p,c]=colors[i%4].split(' ');return `<button style="--p:${p};--c:${c}" class="card" onclick="info(${i})">${icon(i)}<small>${i==7?'Финал':s&&s.history.length>=4*i+4?points(i)+' / 16':'Этап 0'+(i+1)}</small><b>${name}</b></button>`}).join('')}</div>${s?resetBtn():''}</section>`;scrollTo(0,0)}
 function info(i){popup(stages[i],(i==7?'<p>После всех раундов здесь будет доступен именной сертификат с баллами и процентом верных решений.</p>':data.slice(i*4,i*4+4).map((d,j)=>`<p>${j+1}. ${d.title}</p>`).join(''))+`<button class="primary" onclick="modal.close();s?render():start()">${s?s.n==28?'К итогам':'Вернуться к рейсу':'Начать с первого этапа'}</button>`)}
 function resetBtn(){return '<button class="reset" onclick="start()">Начать новый рейс</button>'}
-function start(){popup('Кто у штурвала?',`<form onsubmit="launch(event)"><p>${s?'Новый рейс заменит сохранённый результат.':'Санта ждёт ваш план запуска. Первый раунд начнётся сразу после отплытия.'}</p><label>Имя и фамилия<input autofocus id="person" maxlength="64" placeholder="Например, Анна Волкова"></label><small>Для сертификата. Можно вписать в финале.</small><button class="primary">${s?'Заменить рейс':'Отдать швартовы'} ${icon(9)}</button></form>`)}
-function launch(e){e.preventDefault();s={name:$('person').value.trim(),n:0,history:[],coins:0};modal.close();tone();prepare()}
+const collector='https://polar-reis-journal.drawnforge4.chatgpt.site/submit'
+const joinCode=()=>/^#group=\d{8}$/.test(location.hash)?location.hash.slice(7):''
+const freshID=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
+let busySync=false,syncError=''
+function fields(current,code){
+ return `<label>Имя и фамилия<input autofocus id="person" maxlength="64" value="${esc(current)}" placeholder="Например, Анна Волкова"></label>
+ <label>Код группы<input id="group" value="${esc(code)}" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" placeholder="8 цифр от преподавателя" title="Введите 8 цифр или оставьте поле пустым"></label>
+ <small>Вход в аккаунт не нужен. С кодом группы игра отправляет ваше имя и ответы в закрытую ведомость преподавателя в ChatGPT Sites после проверки каждого раунда. Оставьте код пустым для самостоятельной игры.</small>
+ <p class="bad" id="notice" hidden></p>`
+}
+function start(){popup('Кто у штурвала?',`<form onsubmit="join(event,true)"><p>${s?'Новый рейс заменит сохранённый результат на этом устройстве.':'Первый раунд начнётся сразу после отплытия.'}</p>${fields('',joinCode())}<button class="primary">${s?'Заменить рейс':'Отдать швартовы'} ${icon(9)}</button></form>`)}
+function setup(){popup('Ведомость группы',`<form onsubmit="join(event,false)">${fields(s.name,s.code||joinCode())}<p>При подключении будут отправлены и все уже проверенные раунды. Если отключить отправку, прежние записи останутся у преподавателя.</p><button class="primary">Сохранить настройки</button></form>`)}
+function join(e,isNew){
+ e.preventDefault()
+ const name=$('person').value.trim(),code=$('group').value.trim()
+ if(code&&!name){$('notice').hidden=false;$('notice').textContent='Для отправки преподавателю укажите имя.';$('person').focus();return}
+ modal.close();syncError=''
+ if(isNew){s={name,code,run:freshID(),n:0,history:[],coins:0};tone();prepare()}
+ else {s.name=name;s.code=code;s.sent=0;s.run||=freshID();save();render()}
+}
+function pending(){return s&&s.code&&s.name&&s.history.length&&(s.sent!==s.history.length||s.sentName!==s.name)}
+function syncView(){
+ const box=$('sync');if(!box||!s)return
+ let message,action
+ if(!s.code){message='Самостоятельный режим. Ответы не отправляются.';action=s.n===28?'Отправить преподавателю':'Ввести код группы'}
+ else if(!s.name){message='Укажите имя для отправки.';action='Ввести имя'}
+ else if(!s.history.length){message='Группа · отправка после проверки раунда';action='Изменить код'}
+ else if(busySync){message='Отправляем ответы преподавателю…'}
+ else if(syncError){message=syncError;action='Изменить код'}
+ else if(pending()){message='Изменения ещё не отправлены.';action='Настройки'}
+ else {message='✓ Преподавателю отправлено раундов — '+s.sent+' из 28';action='Настройки'}
+ box.className='sync'+(syncError&&s.code?' problem':'')
+ box.innerHTML=`<span>${message}</span><div>${!busySync&&pending()?'<button onclick="sendReport()">Отправить сейчас</button> ':''}${action?'<button onclick="setup()">'+action+'</button>':''}</div>`
+}
+async function sendReport(){
+ if(busySync||!pending())return syncView()
+ const game=s,code=s.code,student=s.name,n=s.history.length
+ s.run||=freshID();save()
+ busySync=true;syncError='';syncView()
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),13000)
+ try{
+ const response=await fetch(collector,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({id:s.run,student,code,answers:s.history.flatMap(h=>h.answers.map(v=>v.trim()))})})
+ if(response.status===403)throw Error('code')
+ let result=await response.json()
+ if(!response.ok||result.ok!==true||result.count!==4*n)throw Error('failed')
+ if(s===game&&code===s.code){s.sent=n;s.sentName=student;save()}
+ }catch(e){if(s===game&&code===s.code)syncError=e.message==='code'?'Проверьте код группы. Отправка не подтверждена.':'Нет подтверждения отправки. Повторите попытку или передайте преподавателю новый PDF.'}
+ finally{clearTimeout(timer);busySync=false;syncView();if(pending()&&(game!==s||code!==s.code||n!==s.history.length))sendReport()}
+}
+window.addEventListener('online',()=>{if($('sync'))sendReport()})
+async function pdfReport(){
+ s.run||=freshID();save()
+ let id=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.run))),x=>x.toString(16).padStart(2,'0')).join('')
+ const record={id,student:s.name,answers:s.history.flatMap(h=>h.answers.map(v=>v.trim())),updated:Date.now()}
+ return '%POLAR1:'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(record))))+'\n'
+}
 function shuffle(arr){let a=arr.slice();for(let j=a.length-1;j>0;j--){let i=Math.floor(Math.random()*(j+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function prepare(){s.started=Date.now();s.answers=['','','',''];s.order=data[s.n].qs.map(q=>shuffle(q.opts));s.checked=false;s.traded=false;market();save();render()}
 const points=(i=-1)=>s.history.reduce((a,h,j)=>a+(i<0||Math.floor(j/4)==i?h.good.filter(Boolean).length:0),0)
-function frame(content){let n=Math.min(27,s.n),i=Math.floor(n/4);app.innerHTML=`<div class="top">${header()}<div class="wrap"><div class="row"><b>${s.n==28?'Рейс завершён':'0'+(i+1)+' / 07 · '+stages[i]}</b><b>${points()} / 112</b></div><div class="track">${data.map((d,j)=>'<i class="'+(j<s.history.length?'done':j==n?'now':'')+'"></i>').join('')}</div></div></div><div class="game"><section class="box">${content}</section>${storage?'':'<p class="bad">Сохранение недоступно. Не закрывайте вкладку до конца игры.</p>'}</div>`;scrollTo(0,0)}
+function frame(content){let n=Math.min(27,s.n),i=Math.floor(n/4);app.innerHTML=`<div class="top">${header()}<div class="wrap"><div class="row"><b>${s.n==28?'Рейс завершён':'0'+(i+1)+' / 07 · '+stages[i]}</b><b>${points()} / 112</b></div><div class="track">${data.map((d,j)=>'<i class="'+(j<s.history.length?'done':j==n?'now':'')+'"></i>').join('')}</div></div></div><div class="game"><section class="box">${s.n==28?"":'<div id="sync" aria-live="polite"></div>'}${content}</section>${storage?'':'<p class="bad">Сохранение недоступно. Не закрывайте вкладку до конца игры.</p>'}</div>`;scrollTo(0,0);syncView();if(pending())sendReport()}
 function dashboard(){
 let el=$('studio');if(!el)return
 let a=s.answers,idx=a.map((v,i)=>data[s.n].qs[i].opts.indexOf(v)),t='',product='<div class="pack">✦<br>ИСКРА</div>'
@@ -287,7 +341,7 @@ const ends=['Радиосвязь с Луми установлена. Сможе
 function stageEnd(){let i=s.n>>2,p=points(i);frame(`<div class="center"><div class="medal">${p==16?'🎅':'⚓'}</div><p class="tag">Этап ${i+1} · ${stages[i]}</p><h2>${p==16?'Хо-хо-хо! Ни одной ошибки!':'Этап пройден'}</h2><div class="score">${p} / 16</div><p>${p==16?'Санта передаёт по рации «Блестящая работа, капитан!» ':''}${ends[i]}</p><button class="primary" onclick="advance()">${i==6?'Узнать результат':stages[i+1]} ${icon(9)}</button></div>`);if(p==16){tone();for(let i=0;i<60;i++){let el=document.createElement('div');el.style='position:fixed;z-index:5;pointer-events:none;top:-20px;left:'+Math.random()*98+'%;width:9px;height:13px;background:'+['#ffbb43','#ec5342','#57d8b8'][i%3];app.append(el);el.animate([{transform:'translateY(0)'},{transform:'translateY(110vh) rotate(540deg)'}],{duration:2500+Math.random()*2000,delay:Math.random()*900}).onfinish=()=>el.remove()}}}
 function finish(){frame(`<div class="center"><div class="tag">Итоги · Международный маркетинг</div><h2>«Аврора» в порту!</h2><div class="score">${points()} / 112</div><p>Верных решений — ${pct()}% · Монет на ярмарке — ${s.coins}</p><div class="summary">${stages.slice(0,7).map((name,i)=>`<div class="row"><span>${name}</span><b>${points(i)} / 16</b></div>`).join('')}
 <details><summary>Посмотреть ошибки (${112-points()})</summary>${data.map((d,j)=>d.qs.map(({q,key,why},i)=>s.history[j].good[i]?'':`<div class="task"><small>${d.title}</small><p>${d.story}</p><b>${q}</b>${review(s.history[j],i,key,why)}</div>`).join('')).join('')}</details>
-<label>Имя и фамилия для сертификата<input id="name" maxlength="64" value="${esc(s.name)}" oninput="s.name=this.value.trim();save();certificate()" placeholder="Введите имя"></label></div><canvas id="cert" width="2100" height="1485"></canvas><button class="primary" id="pdf" onclick="pdf()">Скачать сертификат PDF</button>${resetBtn()}</div>`);certificate();document.fonts.ready.then(()=>{if($('cert'))certificate()})}
+<label>Имя и фамилия для сертификата<input id="name" maxlength="64" value="${esc(s.name)}" oninput="s.name=this.value.trim();save();certificate();syncView()" placeholder="Введите имя"></label><div id="sync" aria-live="polite"></div><small>PDF содержит имя, баллы и запись ваших ответов для загрузки преподавателем. Отправляйте файл только преподавателю.</small></div><canvas id="cert" width="2100" height="1485"></canvas><button class="primary" id="pdf" onclick="pdf()">Скачать сертификат PDF</button>${resetBtn()}</div>`);certificate();document.fonts.ready.then(()=>{if($('cert'))certificate()})}
 const pct=()=>Math.round(points()*100/112)
 function certificate(){let c=$('cert').getContext('2d');$('pdf').disabled=!s.name;c.fillStyle='#092641';c.fillRect(0,0,2100,1485);c.fillStyle='#fff9eb';c.fillRect(68,68,1964,1349);c.strokeStyle='#c89a47';c.lineWidth=5;c.strokeRect(90,90,1920,1305);c.textAlign='center'
 function line(y,t,size,color='#102f47',w=750){c.fillStyle=color;c.font=w+' '+size+'px M,Arial';c.fillText(t,1050,y,1710)}
@@ -300,9 +354,9 @@ c.fillStyle='#cca454';c.fillRect(330,830,1440,3)
 line(956,'7 этапов    •    14 тем    •    28 раундов',49)
 line(1128,points()+' из 112 баллов   ·   '+pct()+'%',86)
 line(1290,'Дата завершения рейса    '+s.date,38,'#36516a',550)}
-async function pdf(){await document.fonts.ready;certificate();let jpeg=atob($('cert').toDataURL('image/jpeg',.95).split(',')[1]),content='q 842 0 0 595 0 0 cm /Pic Do Q',objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Pic 4 0 R >> >> /Contents 5 0 R >>','<< /Type /XObject /Subtype /Image /Width 2100 /Height 1485 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n'+jpeg+'\nendstream','<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream'],out='%PDF-1.4\n',xref='xref\n0 6\n0000000000 65535 f \n'
+async function pdf(){await document.fonts.ready;certificate();let jpeg=atob($('cert').toDataURL('image/jpeg',.95).split(',')[1]),content='q 842 0 0 595 0 0 cm /Pic Do Q',objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Pic 4 0 R >> >> /Contents 5 0 R >>','<< /Type /XObject /Subtype /Image /Width 2100 /Height 1485 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n'+jpeg+'\nendstream','<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream'],out='%PDF-1.4\n'+await pdfReport(),xref='xref\n0 6\n0000000000 65535 f \n'
 objects.forEach((v,i)=>{xref+=String(out.length).padStart(10,'0')+' 00000 n \n';out+=(i+1)+' 0 obj\n'+v+'\nendobj\n'});out+=xref+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+out.length+'\n%%EOF'
-let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([Uint8Array.from(out,ch=>ch.charCodeAt(0))],{type:'application/pdf'}));a.download='Polar-Certificate.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([Uint8Array.from(out,ch=>ch.charCodeAt(0))],{type:'application/pdf'}));a.download='Polar-'+s.name.replace(/[^а-яёa-z0-9 -]/gi,'_')+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 home()
 </script></body></html>
 
